@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hospital Equipment Tracking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Firebase Libraries -->
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database.js"></script>
+
+<style>
+body {
+  font-family: Arial;
+  background: #eef3f9;
+  text-align: center;
+}
+.card {
+  width: 90%;
+  margin: auto;
+  margin-top: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+h1 {
+  color: #003a7d;
+}
+.device-box {
+  font-size: 28px;
+  font-weight: bold;
+  color: #003a7d;
+  padding: 10px;
+}
+</style>
+</head>
+
+<body>
+<h1>Hospital RFID Equipment Tracking</h1>
+
+<div class="card">
+  <h2>Latest Scanned Device</h2>
+  <div id="device" class="device-box">Waiting...</div>
+  <p id="dept"></p>
+  <p id="time"></p>
+</div>
+
+<script>
+// ------------------------------
+// YOUR FIREBASE CONFIG (INSERT BELOW)
+// ------------------------------
+const firebaseConfig = {
+  apiKey: "xxxxxxxxxxxxxxxxxxxxx",
+  authDomain: "xxxxxxxxxxxxxxxxxxxxx",
+  databaseURL: "https://xxxxx.firebaseio.com",
+  projectId: "xxxxxx",
+  storageBucket: "xxxxx",
+  messagingSenderId: "xxxxxx",
+  appId: "xxxxxx"
+};
+
+const app = firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// Listen for new scan
+db.ref("latestScan").on("value", (snapshot) => {
+  let data = snapshot.val();
+  document.getElementById("device").innerHTML = data.device;
+  document.getElementById("dept").innerHTML = "Department: " + data.department;
+  document.getElementById("time").innerHTML = "Time: " + data.time;
+});
+</script>
+
+</body>
+</html>
