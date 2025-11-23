@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MICU Equipment Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+  background:#f2f2f2;
+  font-family:Arial;
+  padding:20px;
+}
+.card {
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  max-width:400px;
+  margin:auto;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.title {
+  text-align:center;
+  font-size:24px;
+  margin-bottom:20px;
+}
+#device {
+  background:#ddd;
+  padding:15px;
+  border-radius:8px;
+  font-size:20px;
+  text-align:center;
+}
+</style>
+
+<script>
+// CHANGE THIS TO YOUR ESP IP ADDRESS
+const esp_ip = "http://192.168.1.120/nuid";
+
+function updateData() {
+  fetch(esp_ip)
+  .then(r => r.text())
+  .then(t => {
+    document.getElementById("device").innerHTML = 
+        (t == "NO_CARD") ? "No device scanned" : t;
+  })
+}
+setInterval(updateData, 1000);
+</script>
+
+</head>
+<body>
+<div class="card">
+  <div class="title">MICU Equipment Location</div>
+  <div id="device">Waiting...</div>
+</div>
+</body>
+</html>
